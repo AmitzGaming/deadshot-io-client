@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "start": "electron --ozone-platform=x11 .",
-    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:linux": "electron-builder --linux AppImage deb pacman",
+    "dist:arch": "electron-builder --linux pacman",
     "start:wayland": "electron --ozone-platform=wayland ."
   },
   "devDependencies": {
@@ -20,11 +21,24 @@
       "category": "Game",
       "target": [
         "AppImage",
-        "deb"
+        "deb",
+        "pacman"
       ],
       "maintainer": "Deadshot.io Client <noreply@example.invalid>",
       "icon": "assets/icons",
       "syncDesktopName": true
+    },
+    "pacman": {
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libxss",
+        "libxtst",
+        "xdg-utils",
+        "at-spi2-core",
+        "libsecret"
+      ]
     },
     "files": [
       "index.js",

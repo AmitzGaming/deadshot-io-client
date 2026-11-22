@@ -33,6 +33,14 @@ Download the .deb package from Releases, then install it with:
 sudo apt install ./deadshot-io-client_1.0.0_amd64.deb
 ```
 
+### Arch Linux and Arch-based distributions
+
+Download the `.pacman` package from Releases, then install it with:
+
+```sh
+sudo pacman -U ./deadshot-io-client-1.0.0.pacman
+```
+
 ## Development
 
 Requirements: Node.js and npm on Linux.
@@ -54,7 +62,15 @@ npm run start:wayland
 npm run dist:linux
 ```
 
-The AppImage and Debian package are written to `dist/`. Building may download Electron and packaging tools on the first run.
+The AppImage, Debian package, and Arch package are written to `dist/`. Building may download Electron and packaging tools on the first run.
+
+To build only the Arch package:
+
+```sh
+npm run dist:arch
+```
+
+The Arch `pacman` target is marked beta by electron-builder, so review and test the generated package before publishing it.
 
 ## Repository details
 
